@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>儿童迷宫</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="maze.css">
+  </head>
+  <body>
+    <main class="app-shell maze-shell">
+      <section class="game-panel maze-panel" aria-label="儿童迷宫游戏">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">方向和观察练习</p>
+            <h1>儿童迷宫</h1>
+          </div>
+          <div class="top-actions">
+            <a class="game-link" href="index.html">玩数独</a>
+            <a class="game-link" href="snake.html">玩贪吃蛇</a>
+            <a class="game-link" href="pinyin.html">练拼音</a>
+            <div class="status-card" aria-live="polite">
+              <span class="status-label">星星</span>
+              <strong id="mazeStarText">0</strong>
+            </div>
+          </div>
+        </header>
+
+        <section class="controls maze-controls" aria-label="游戏设置">
+          <label class="control">
+            <span>难度</span>
+            <select id="mazeLevelSelect">
+              <option value="easy" selected>简单：短路线</option>
+              <option value="medium">普通：多转弯</option>
+              <option value="hard">挑战：大迷宫</option>
+            </select>
+          </label>
+
+          <button id="hintPathButton" class="primary-action" type="button">提示</button>
+          <button id="newMazeButton" type="button">新迷宫</button>
+        </section>
+
+        <section class="maze-play-area">
+          <div class="maze-stage">
+            <div id="mazeBoard" class="maze-board" aria-label="迷宫地图"></div>
+          </div>
+
+          <aside class="side-panel maze-side" aria-label="操作面板">
+            <div class="message" id="mazeMessage">从小蓝点出发，走到小旗子。</div>
+
+            <dl class="score-grid">
+              <div>
+                <dt>步数</dt>
+                <dd id="moveText">0</dd>
+              </div>
+              <div>
+                <dt>目标</dt>
+                <dd id="targetText">--</dd>
+              </div>
+            </dl>
+
+            <div class="maze-dpad" aria-label="方向按钮">
+              <button class="maze-dir up" type="button" data-dir="up" aria-label="向上">↑</button>
+              <button class="maze-dir left" type="button" data-dir="left" aria-label="向左">←</button>
+              <button class="maze-dir right" type="button" data-dir="right" aria-label="向右">→</button>
+              <button class="maze-dir down" type="button" data-dir="down" aria-label="向下">↓</button>
+            </div>
+          </aside>
+        </section>
+      </section>
+    </main>
+
+    <script src="maze.js"></script>
+  </body>
+</html>

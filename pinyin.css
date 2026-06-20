@@ -1,0 +1,205 @@
+.pinyin-shell {
+  width: min(1160px, 100%);
+}
+
+.pinyin-controls {
+  grid-template-columns: minmax(220px, 1fr) repeat(3, auto);
+}
+
+.pinyin-controls button {
+  min-height: 44px;
+  align-self: end;
+  padding: 0 18px;
+  border-radius: 10px;
+  background: #f5f8fc;
+  color: var(--ink);
+  border: 2px solid var(--line);
+  font-weight: 900;
+}
+
+.pinyin-controls .primary-action {
+  background: var(--blue);
+  color: #ffffff;
+  border-color: var(--blue);
+}
+
+.pinyin-play-area {
+  display: grid;
+  grid-template-columns: minmax(320px, 1fr) 330px;
+  gap: 18px;
+  align-items: start;
+}
+
+.pinyin-stage {
+  display: grid;
+  gap: 18px;
+  min-height: 100%;
+}
+
+.question-card {
+  min-height: 360px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 12px;
+  position: relative;
+  padding: 28px;
+  border: 4px solid var(--line-strong);
+  border-radius: 18px;
+  background:
+    linear-gradient(90deg, rgba(47, 111, 237, 0.07) 1px, transparent 1px),
+    linear-gradient(rgba(47, 111, 237, 0.07) 1px, transparent 1px),
+    #fffdf8;
+  background-size: 38px 38px;
+  box-shadow: var(--shadow);
+}
+
+.round-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  min-width: 78px;
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--mint);
+  color: var(--green);
+  font-weight: 900;
+}
+
+.hanzi {
+  font-size: clamp(5rem, 18vw, 10rem);
+  line-height: 1;
+  font-weight: 900;
+}
+
+.meaning {
+  min-height: 28px;
+  color: var(--muted);
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.base-pinyin {
+  min-width: 130px;
+  min-height: 58px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 18px;
+  border-radius: 14px;
+  background: var(--sky);
+  color: #245071;
+  font-size: 2rem;
+  font-weight: 900;
+}
+
+.answer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.answer-button {
+  min-height: 92px;
+  border-radius: 16px;
+  background: #ffffff;
+  color: var(--blue);
+  border: 3px solid var(--line);
+  font-size: clamp(2rem, 7vw, 3.2rem);
+  font-weight: 900;
+  box-shadow: 0 10px 22px rgba(36, 54, 74, 0.1);
+}
+
+.answer-button.correct {
+  color: var(--green);
+  border-color: #72c99b;
+  background: var(--mint);
+}
+
+.answer-button.wrong {
+  color: var(--red);
+  border-color: #e39b9b;
+  background: var(--coral);
+}
+
+.answer-button:disabled {
+  cursor: default;
+}
+
+.pinyin-side {
+  align-content: start;
+}
+
+.tone-guide {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.tone-card {
+  min-height: 118px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  background: #ffffff;
+}
+
+.tone-card strong,
+.tone-card small {
+  color: var(--muted);
+  font-weight: 900;
+}
+
+.tone-card span {
+  color: var(--ink);
+  font-size: 2.5rem;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.tone-one {
+  background: #fff8e0;
+}
+
+.tone-two {
+  background: #e7f7ff;
+}
+
+.tone-three {
+  background: #edf9e9;
+}
+
+.tone-four {
+  background: #ffe9e3;
+}
+
+@media (max-width: 900px) {
+  .pinyin-play-area {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .pinyin-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .pinyin-controls button {
+    width: 100%;
+  }
+
+  .question-card {
+    min-height: 310px;
+  }
+
+  .answer-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>儿童贪吃蛇</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="snake.css">
+  </head>
+  <body>
+    <main class="app-shell snake-shell">
+      <section class="game-panel snake-panel" aria-label="儿童贪吃蛇游戏">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">方向与反应练习</p>
+            <h1>儿童贪吃蛇</h1>
+          </div>
+          <div class="top-actions">
+            <a class="game-link" href="index.html">玩数独</a>
+            <a class="game-link" href="pinyin.html">练拼音</a>
+            <a class="game-link" href="maze.html">走迷宫</a>
+            <div class="status-card" aria-live="polite">
+              <span class="status-label">得分</span>
+              <strong id="scoreText">0</strong>
+            </div>
+          </div>
+        </header>
+
+        <section class="controls snake-controls" aria-label="游戏设置">
+          <label class="control">
+            <span>难度</span>
+            <select id="levelSelect">
+              <option value="easy" selected>简单</option>
+              <option value="medium">普通</option>
+              <option value="hard">挑战</option>
+            </select>
+          </label>
+
+          <button id="startButton" class="primary-action" type="button">开始</button>
+          <button id="pauseButton" type="button">暂停</button>
+          <button id="resetButton" type="button">新一局</button>
+        </section>
+
+        <section class="snake-play-area">
+          <div class="snake-stage">
+            <canvas id="gameCanvas" width="600" height="600" aria-label="贪吃蛇游戏区域"></canvas>
+          </div>
+
+          <aside class="side-panel snake-side" aria-label="操作面板">
+            <div class="message" id="snakeMessage">选好难度后点开始。</div>
+
+            <dl class="score-grid">
+              <div>
+                <dt>最高分</dt>
+                <dd id="bestText">0</dd>
+              </div>
+              <div>
+                <dt>速度</dt>
+                <dd id="speedText">慢</dd>
+              </div>
+            </dl>
+
+            <div class="dpad" aria-label="方向按钮">
+              <button class="dir-button up" type="button" data-dir="up" aria-label="向上">↑</button>
+              <button class="dir-button left" type="button" data-dir="left" aria-label="向左">←</button>
+              <button class="dir-button right" type="button" data-dir="right" aria-label="向右">→</button>
+              <button class="dir-button down" type="button" data-dir="down" aria-label="向下">↓</button>
+            </div>
+          </aside>
+        </section>
+      </section>
+    </main>
+
+    <script src="snake.js"></script>
+  </body>
+</html>

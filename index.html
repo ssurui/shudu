@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>儿童数独</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="game-panel" aria-label="儿童数独游戏">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">小学数独练习</p>
+            <h1>儿童数独</h1>
+          </div>
+          <div class="top-actions">
+            <a class="game-link" href="snake.html">玩贪吃蛇</a>
+            <a class="game-link" href="pinyin.html">练拼音</a>
+            <a class="game-link" href="maze.html">走迷宫</a>
+            <div class="status-card" aria-live="polite">
+              <span class="status-label">完成度</span>
+              <strong id="progressText">0%</strong>
+            </div>
+          </div>
+        </header>
+
+        <section class="controls" aria-label="游戏设置">
+          <label class="control">
+            <span>数字范围</span>
+            <select id="sizeSelect">
+              <option value="4">1-4 入门</option>
+              <option value="6" selected>1-6 进阶</option>
+              <option value="9">1-9 标准</option>
+            </select>
+          </label>
+
+          <label class="control">
+            <span>难度</span>
+            <select id="difficultySelect">
+              <option value="easy" selected>简单</option>
+              <option value="medium">普通</option>
+              <option value="hard">挑战</option>
+            </select>
+          </label>
+
+          <button id="newGameButton" class="primary-action" type="button">新题目</button>
+        </section>
+
+        <section class="play-area">
+          <div class="board-wrap">
+            <div id="board" class="sudoku-board" aria-label="数独棋盘"></div>
+          </div>
+
+          <aside class="side-panel" aria-label="操作面板">
+            <div class="message" id="messageBox">选一个空格，再点下面的数字。</div>
+
+            <div class="number-pad" id="numberPad" aria-label="数字键盘"></div>
+
+            <div class="actions">
+              <button id="eraseButton" type="button">清除</button>
+              <button id="hintButton" type="button">提示 <span id="hintCount"></span></button>
+              <button id="checkButton" type="button">检查</button>
+            </div>
+
+            <dl class="score-grid">
+              <div>
+                <dt>用时</dt>
+                <dd id="timeText">00:00</dd>
+              </div>
+              <div>
+                <dt>小失误</dt>
+                <dd id="mistakeText">0</dd>
+              </div>
+            </dl>
+          </aside>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

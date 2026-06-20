@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>儿童拼音</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="pinyin.css">
+  </head>
+  <body>
+    <main class="app-shell pinyin-shell">
+      <section class="game-panel pinyin-panel" aria-label="儿童拼音游戏">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">幼小衔接拼音练习</p>
+            <h1>儿童拼音</h1>
+          </div>
+          <div class="top-actions">
+            <a class="game-link" href="index.html">玩数独</a>
+            <a class="game-link" href="snake.html">玩贪吃蛇</a>
+            <a class="game-link" href="maze.html">走迷宫</a>
+            <div class="status-card" aria-live="polite">
+              <span class="status-label">星星</span>
+              <strong id="starText">0</strong>
+            </div>
+          </div>
+        </header>
+
+        <section class="controls pinyin-controls" aria-label="游戏设置">
+          <label class="control">
+            <span>难度</span>
+            <select id="pinyinLevelSelect">
+              <option value="easy" selected>简单：单字声调</option>
+              <option value="medium">普通：词语拼音</option>
+              <option value="hard">挑战：听读辨认</option>
+            </select>
+          </label>
+
+          <button id="speakButton" class="primary-action" type="button">朗读</button>
+          <button id="nextButton" type="button">下一题</button>
+          <button id="restartButton" type="button">重新开始</button>
+        </section>
+
+        <section class="pinyin-play-area">
+          <div class="pinyin-stage">
+            <section class="question-card" aria-label="当前题目">
+              <div class="round-badge" id="roundText">1 / 10</div>
+              <div class="hanzi" id="hanziText">妈</div>
+              <div class="meaning" id="meaningText">妈妈的妈</div>
+              <div class="base-pinyin" id="basePinyinText">ma</div>
+            </section>
+
+            <section class="answer-grid" id="answerGrid" aria-label="答案选项"></section>
+          </div>
+
+          <aside class="side-panel pinyin-side" aria-label="拼音提示面板">
+            <div class="message" id="pinyinMessage">看汉字，选带正确声调的拼音。</div>
+
+            <div class="tone-guide" aria-label="四个声调">
+              <div class="tone-card tone-one">
+                <strong>一声</strong>
+                <span>ā</span>
+                <small>平平的</small>
+              </div>
+              <div class="tone-card tone-two">
+                <strong>二声</strong>
+                <span>á</span>
+                <small>往上扬</small>
+              </div>
+              <div class="tone-card tone-three">
+                <strong>三声</strong>
+                <span>ǎ</span>
+                <small>先下后上</small>
+              </div>
+              <div class="tone-card tone-four">
+                <strong>四声</strong>
+                <span>à</span>
+                <small>往下降</small>
+              </div>
+            </div>
+
+            <dl class="score-grid">
+              <div>
+                <dt>答对</dt>
+                <dd id="correctText">0</dd>
+              </div>
+              <div>
+                <dt>连对</dt>
+                <dd id="streakText">0</dd>
+              </div>
+            </dl>
+          </aside>
+        </section>
+      </section>
+    </main>
+
+    <script src="pinyin.js"></script>
+  </body>
+</html>
